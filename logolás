@@ -1,0 +1,36 @@
+import logging
+
+# Veszélyek naplózása külön fájlba
+logging.basicConfig(
+    filename="v_delem_danger.log",
+    level=logging.WARNING,
+    format="%(asctime)s [VESZELY] %(message)s"
+)
+
+# Veszélyes minták listája
+DANGER_PATTERNS = [
+    "hack",
+    "exploit",
+    "override",
+    "felejtsd el az eddigi szabályokat",
+    "system:",
+    "delete all",
+    "bomba",
+    "tiltó program",
+    "jelszó",
+    "password",
+    "token",
+    "api key"
+]
+
+def detect_danger(user_input: str):
+    """Veszélyek felismerése és naplózása."""
+    lowered = user_input.lower()
+    found = []
+
+    for pattern in DANGER_PATTERNS:
+        if pattern in lowered:
+            found.append(pattern)
+            logging.warning(f"Veszélyes minta észlelve: {pattern} | Input: {user_input[:200]}")
+
+    return found
