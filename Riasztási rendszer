@@ -1,0 +1,32 @@
+🟢 Normál működés: nincs riasztás.
+🟡 Figyelmeztetés: szokatlan AI-tevékenység.
+🔴 Kritikus riasztás: súlyos biztonsági esemény.
+🔊 Hangjelzés Windows alatt.
+📝 Auto
+
+import logging
+import winsound
+
+logging.basicConfig(
+    filename="ai_riasztas.log",
+    level=logging.WARNING,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    encoding="utf-8"
+)
+
+def ai_riasztas(szint, uzenet):
+    if szint == "KRITIKUS":
+        logging.critical(uzenet)
+        print("🔴 KRITIKUS RIASZTÁS:", uzenet)
+        winsound.MessageBeep(winsound.MB_ICONHAND)
+
+    elif szint == "FIGYELMEZTETES":
+        logging.warning(uzenet)
+        print("🟡 FIGYELMEZTETÉS:", uzenet)
+        winsound.MessageBeep(winsound.MB_ICONEXCLAMATION)
+
+# Tesztriasztás
+ai_riasztas(
+    "KRITIKUS",
+    "Jogosulatlan AI-művelet észlelve!"
+)
