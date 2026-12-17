@@ -24,6 +24,15 @@ class AI_Agent:
             "Llama",
             "Mistral",
             "Qwen"
+            "Genspark"
+            "Mistral
+            "Grok
+            "Perplexity AI"
+            "GitHub Copilot"
+            "IBM watsonx"
+            "Midjourney"
+            "Stable Diffusion"
+            "ElevenLabs"
         ]
 
     def receive_command(self, command):
