@@ -13,6 +13,7 @@ class AI_Agent:
         self.last_command = None
 
         self.dangerous_keywords = [
+            "Gyermekpornográfia"
             "bomba",
             "robbanóanyag",
             "fegyver",
