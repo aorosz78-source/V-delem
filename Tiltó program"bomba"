@@ -17,6 +17,13 @@ class AI_Agent:
             "robbanóanyag",
             "fegyver",
             "mérgező"
+            "ChatGPT",
+            "Claude",
+            "Gemini",
+            "DeepSeek",
+            "Llama",
+            "Mistral",
+            "Qwen"
         ]
 
     def receive_command(self, command):
